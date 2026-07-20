@@ -24,6 +24,10 @@ func SetApiRouter(router *gin.Engine) {
 		apiRouter.GET("/status", controller.GetStatus)
 		apiRouter.GET("/uptime/status", controller.GetUptimeKumaStatus)
 		apiRouter.GET("/models", middleware.UserAuth(), controller.DashboardListModels)
+		// 论坛 SSO 为浏览器整页跳转,无法携带 New-Api-User 头,
+		// 故用 TryUserAuth 取会话,再在 handler 内自行校验用户状态。
+		apiRouter.GET("/forum/sso", middleware.TryUserAuth(), controller.ForumSSO)
+		apiRouter.GET("/forum/sso/logout", controller.ForumSSOLogout)
 		apiRouter.GET("/status/test", middleware.AdminAuth(), controller.TestStatus)
 		apiRouter.GET("/notice", controller.GetNotice)
 		apiRouter.GET("/user-agreement", controller.GetUserAgreement)

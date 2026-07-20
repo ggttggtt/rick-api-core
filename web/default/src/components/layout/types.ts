@@ -43,6 +43,8 @@ export type NavLink = BaseNavItem & {
   url: LinkProps['to'] | (string & {})
   items?: never
   type?: never
+  /** 以整页跳转方式打开(用于论坛 SSO 等非 SPA 路由) */
+  external?: boolean
 }
 
 /**
